@@ -1,24 +1,92 @@
-# build output
+# ====================
+# Build output
+# ====================
 dist/
-# generated types
-.astro/
+build/
+.output/
+.astro/          # generated types / build artifacts from Astro
 
-# dependencies
+# ====================
+# TypeScript
+# ====================
+*.tsbuildinfo
+
+# ====================
+# Dependencies & package managers
+# ====================
 node_modules/
+.pnpm-store/
 
-# logs
+# Optional: ignore lockfiles if you really don't want them in git.
+# Usually you DO want to commit one lockfile, so consider removing this block
+# or keeping only the one you actually use.
+# package-lock.json
+# pnpm-lock.yaml
+# yarn.lock
+
+# ====================
+# Logs
+# ====================
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
-# environment variables
+# ====================
+# Environment variables & secrets
+# ====================
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# ====================
+# Tooling caches (Astro / Vite / bundlers / CI)
+# ====================
+.vite/
+.cache/
+.turbo/
+
+# ====================
+# Test & coverage outputs
+# ====================
+coverage/
+.nyc_output/
+
+# ====================
+# OS / filesystem noise
+# ====================
 .DS_Store
+Thumbs.db
+Desktop.ini
 
-# jetbrains setting folder
+# ====================
+# IDE / editor
+# ====================
 .idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Vim / generic editor swap files
+*.swp
+.*.swp
+
+# ====================
+# Hosting / deployment
+# ====================
+.vercel/
+.netlify/
+
+# ====================
+# AI coding tools: local state and generated artifacts
+# ====================
+.cursor/
+.superpowers/
+.agent/
+
+# Common agent-generated files
+.claude/
+.aider*
+.continue/
+.windsurf/
